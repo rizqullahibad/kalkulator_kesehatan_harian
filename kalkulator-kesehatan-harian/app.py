@@ -23,6 +23,10 @@ if "catatan_makan" not in st.session_state:
     st.session_state.catatan_makan = CatatanMakan()
 if "air_diminum" not in st.session_state:
     st.session_state.air_diminum = 0.0
+if "berat_bmi" not in st.session_state:
+    st.session_state.berat_bmi = 60.0
+if "tinggi_bmi" not in st.session_state:
+    st.session_state.tinggi_bmi = 170.0
 
 with st.sidebar:
     st.header("Profil Pengguna")
@@ -47,6 +51,9 @@ if simpan_profil:
             nama.strip(), jenis_kelamin, int(usia), float(berat),
             float(tinggi), aktivitas
         )
+        # Salin data profil ke input kalkulator BMI
+        st.session_state.berat_bmi = float(berat)
+        st.session_state.tinggi_bmi = float(tinggi)
         st.success("Profil berhasil digunakan.")
     else:
         st.error(pesan)
@@ -64,12 +71,12 @@ with tab_bmi:
     with col1:
         berat_bmi = st.number_input(
             "Berat badan (kg)", min_value=1.0, max_value=500.0,
-            value=float(berat), step=0.5, key="berat_bmi"
+            step=0.5, key="berat_bmi"
         )
     with col2:
         tinggi_bmi = st.number_input(
             "Tinggi badan (cm)", min_value=1.0, max_value=300.0,
-            value=float(tinggi), step=0.5, key="tinggi_bmi"
+            step=0.5, key="tinggi_bmi"
         )
     if st.button("Hitung BMI", key="tombol_bmi"):
         try:
